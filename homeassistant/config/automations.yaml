@@ -217,6 +217,7 @@
     data: {}
     target:
       area_id:
+      - bathroom
       - bedroom
       - hallway
       - kitchen
