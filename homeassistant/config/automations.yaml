@@ -176,13 +176,31 @@
 - id: '1764863934572'
   alias: Operate hallway light on motion
   description: ''
-  use_blueprint:
-    path: homeassistant/motion_light.yaml
-    input:
-      motion_entity: binary_sensor.hallway_motion_sensor_motion
-      light_target:
-        area_id: hallway
-      no_motion_wait: 10
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.hallway_motion_sensor_motion
+    from: 'off'
+    to: 'on'
+  conditions:
+  - alias: Phone not on focus (do not disturb / sleep)
+    condition: state
+    entity_id: binary_sensor.iphone_van_daniel_focus
+    state: 'off'
+  actions:
+  - action: light.turn_on
+    target:
+      area_id: hallway
+  - wait_for_trigger:
+    - trigger: state
+      entity_id: binary_sensor.hallway_motion_sensor_motion
+      from: 'on'
+      to: 'off'
+  - delay: 10
+  - action: light.turn_off
+    target:
+      area_id: hallway
+  mode: restart
+  max_exceeded: silent
 - id: '1766955978343'
   alias: Turn off lights when going to sleep
   description: ''
