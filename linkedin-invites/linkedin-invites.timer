@@ -1,0 +1,9 @@
+[Unit]
+Description=Send queued LinkedIn invites on weekday mornings
+
+[Timer]
+OnCalendar=Mon..Fri 09:00 Europe/Amsterdam
+RandomizedDelaySec=2h
+
+[Install]
+WantedBy=timers.target

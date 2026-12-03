@@ -1,0 +1,7 @@
+[Unit]
+Description=Send queued LinkedIn invites from Attio
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/homelab/linkedin-invites/.env
+ExecStart=%h/.local/bin/uv run --script %h/homelab/linkedin-invites/linkedin-invites.py
