@@ -116,7 +116,6 @@
   triggers:
   - trigger: state
     entity_id: binary_sensor.motion_sensor_1_motion
-    from: 'off'
     to: 'on'
   actions:
   - alias: Turn on the light to full brightness
@@ -179,7 +178,6 @@
   triggers:
   - trigger: state
     entity_id: binary_sensor.hallway_motion_sensor_motion
-    from: 'off'
     to: 'on'
   conditions:
   - alias: Phone not on focus (do not disturb / sleep)
